@@ -4,11 +4,11 @@ from jinja2 import Environment, FileSystemLoader
 
 # Créer le dossier de sortie s'il n'existe pas
 if not os.path.exists('public'):
-os.makedirs('public')
+    os.makedirs('public')
 
 # Charger les données depuis le fichier JSON
 with open('data.json', 'r', encoding='utf-8') as f:
-data = json.load(f)
+    data = json.load(f)
 
 # Configurer l'environnement Jinja2
 file_loader = FileSystemLoader('.')
