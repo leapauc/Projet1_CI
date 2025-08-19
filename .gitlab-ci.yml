@@ -40,6 +40,6 @@ deploy_site:
     paths:
       - public/
   rules:
-    - if '$CI_CURRENT_BRANCH == "main"'
+    - if: '$CI_CURRENT_BRANCH == "main"'
   needs:
     - test_site
