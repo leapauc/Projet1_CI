@@ -6,10 +6,16 @@ pipeline {
     }
 
     stages {
+        stage('Vérifier Python') {
+            steps {
+                sh 'which python3 || echo "Python3 non trouvé"'
+                sh 'python3 --version || echo "Erreur version Python3"'
+            }
+        }
         stage('Build') {
             steps {
                 echo '--- Génération du site statique ---'
-                sh 'python build.py'
+                sh 'python3 build.py'
             }
         }
 
