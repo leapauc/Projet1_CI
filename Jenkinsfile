@@ -2,23 +2,25 @@ pipeline {
     agent any
 
     stages {
-        stage('Vérifier Python') {
+        stage('Setup') {
             steps {
-                sh 'which python3 || echo "Python3 non trouvé"'
-                sh 'python3 --version || echo "Erreur version Python3"'
+                echo 'Création et activation d\'un virtualenv, installation des dépendances'
+                sh '''
+                python3 -m venv venv
+                . venv/bin/activate
+                pip install --upgrade pip
+                pip install -r requirements.txt
+                '''
             }
         }
 
-        stage('Setup') {
-            steps {
-                echo 'Install dependencies'
-                sh 'pip install -r requirements.txt'
-            }
-        }
         stage('Build') {
             steps {
                 echo '--- Génération du site statique ---'
-                sh 'python3 build.py'
+                sh '''
+                . venv/bin/activate
+                python3 build.py
+                '''
             }
         }
 
