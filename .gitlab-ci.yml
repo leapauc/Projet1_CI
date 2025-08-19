@@ -1,0 +1,25 @@
+image: python:3.9
+
+stages:
+  - build
+  - test
+
+build_site:
+  stage: build
+  script:
+    - echo "*** Installation des dépendances... ***"
+    - pip install -r requirements.txt
+    - echo "*** Génération du site ***"
+    - python build.py
+  artifacts:
+    paths:
+      - /public
+
+test_site:
+  stage: test
+  script:
+    - echo "*** Vérification de l'existence de l'index.html ***"
+    - test -f public/index.html
+    - echo "TEST REUSSI !"
+  needs:
+    - build_site
