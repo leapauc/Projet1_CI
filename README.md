@@ -100,3 +100,7 @@ I had this in the json file:
       "url": "#"
     }
 ```
+
+# RESULT
+
+![WebSite](image.png)
