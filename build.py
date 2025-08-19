@@ -21,6 +21,6 @@ template = env.get_template('template.html')
 output = template.render(data)
 # Écrire le résultat dans le fichier de sortie
 with open('public/index.html', 'w', encoding='utf-8') as f:
-f.write(output)
+    f.write(output)
 
 print("Site généré avec succès dans public/index.html")
