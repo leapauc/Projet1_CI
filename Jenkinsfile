@@ -32,4 +32,29 @@ pipeline {
             }
         }
     }
+     post {
+        always {
+            script {
+                echo 'Updating GitLab commit status...'
+                // Conversion des statuts Jenkins → GitLab
+                def gitlabState = ''
+                switch (currentBuild.currentResult) {
+                    case 'SUCCESS':
+                        gitlabState = 'success'
+                        break
+                    case 'FAILURE':
+                        gitlabState = 'failed'
+                        break
+                    case 'ABORTED':
+                        gitlabState = 'canceled'
+                        break
+                    default:
+                        gitlabState = 'failed'
+                        break
+                }
+ 
+                updateGitlabCommitStatus name: 'jenkins-build', state: gitlabState
+            }
+        }
+    }
 }
