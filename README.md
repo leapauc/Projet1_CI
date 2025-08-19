@@ -17,26 +17,27 @@ produit concret et déployé qui démontre ces compétences.
 
 ## Objectifs techniques
 
-— Application : Créer un générateur de site statique en Python qui transforme un fichier
-de données JSON en une page web HTML.
-— Intégration Continue (CI) : Valider automatiquement chaque modification du code ou
-des données en construisant et en testant l’application.
-— Déploiement Continu (CD) : Déployer automatiquement la nouvelle version du site
-sur GitLab Pages uniquement lorsque les modifications sont fusionnées sur la branche
-principale.
-— Orchestration Hybride : Faire collaborer GitLab (pour le code source et le déploiement)
-et Jenkins (pour une étape de validation externe) via des webhooks.
+- Application : Créer un générateur de site statique en Python qui transforme un fichier
+  de données JSON en une page web HTML.
+- Intégration Continue (CI) : Valider automatiquement chaque modification du code ou
+  des données en construisant et en testant l’application.
+- Déploiement Continu (CD) : Déployer automatiquement la nouvelle version du site
+  sur GitLab Pages uniquement lorsque les modifications sont fusionnées sur la branche
+  principale.
+- Orchestration Hybride : Faire collaborer GitLab (pour le code source et le déploiement)
+  et Jenkins (pour une étape de validation externe) via des webhooks.
 
 # #3
 
 ## Prérequis Techniques
 
 Avant de commencer, assurez-vous d’avoir les outils suivants installés sur votre machine :
-— Git
-— Docker et Docker Compose
-— Python 3.8+ et pip
-— Un éditeur de code (ex : VS Code)
-— Un compte GitLab (gitlab.com ou une instance privée)
+
+- Git
+- Docker et Docker Compose
+- Python 3.8+ et pip
+- Un éditeur de code (ex : VS Code)
+- Un compte GitLab (gitlab.com ou une instance privée)
 
 # #4 Step 1
 
