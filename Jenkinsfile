@@ -8,6 +8,13 @@ pipeline {
                 sh 'python3 --version || echo "Erreur version Python3"'
             }
         }
+
+        stage('Setup') {
+            steps {
+                echo 'Install dependencies'
+                sh 'pip3 install -r requirements.txt'
+            }
+        }
         stage('Build') {
             steps {
                 echo '--- Génération du site statique ---'
