@@ -4,16 +4,23 @@ stages:
   - build
   - test
 
+cache:
+  paths:
+    - .cache/pip/
+
+before_script:
+  - echo "*** Installation des dépendances... ***"
+  - pip install -r requirements.txt
+
 build_site:
   stage: build
   script:
-    - echo "*** Installation des dépendances... ***"
-    - pip install -r requirements.txt
     - echo "*** Génération du site ***"
     - python build.py
   artifacts:
     paths:
-      - /public
+      - public/
+    expire_in: 1 week
 
 test_site:
   stage: test

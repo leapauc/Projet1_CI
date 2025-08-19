@@ -43,4 +43,6 @@ To test the site, we need to create a index.html file.
 
 # #7 Step 4
 
-Just follow the instruction in the .pdf document
+Just follow the instruction in the .pdf document.
+
+# #8 Step 5
