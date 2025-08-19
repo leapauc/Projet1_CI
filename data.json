@@ -1,0 +1,19 @@
+{
+  "name": "Votre Nom",
+  "avatar": "https://via.placeholder.com/150",
+  "bio": "Développeur passionné et adepte de l'automatisation CI/CD.",
+  "links": [
+    {
+      "title": "Mon Portfolio",
+      "url": "#"
+    },
+    {
+      "title": "Mon Profil GitHub",
+      "url": "#"
+    },
+    {
+      "title": "Mon Profil LinkedIn",
+      "url": "#"
+    }
+  ]
+}

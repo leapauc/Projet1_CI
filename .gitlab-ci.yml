@@ -3,6 +3,7 @@ image: python:3.9
 stages:
   - build
   - test
+  - deploy
 
 cache:
   paths:
@@ -30,3 +31,15 @@ test_site:
     - echo "TEST REUSSI !"
   needs:
     - build_site
+
+deploy_site:
+  stage: deploy
+  script:
+    - echo "*** Déploiement sur GitLab Pages... ***"
+  artifacts:
+    paths:
+      - public/
+  rules:
+    - if '$CI_CURRENT_BRANCH == "main"'
+  needs:
+    - test_site
